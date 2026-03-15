@@ -154,7 +154,7 @@
             <div class="controls-info">
                 Strzalki / WASD - ruch<br>
                 Spacja - skok<br>
-                Podwojny skok dostepny!
+                Potrojny skok dostepny!
             </div>
         </div>
 
@@ -182,7 +182,7 @@
         // ==================== GAME STATE ====================
         let gameRunning = false;
         let score = 0;
-        let lives = 3;
+        let lives = 5;
         let cameraX = 0;
         let gameSpeed = 1;
         let frameCount = 0;
@@ -254,11 +254,11 @@
                 this.vx = 0;
                 this.vy = 0;
                 this.speed = 4.5;
-                this.jumpForce = -12;
-                this.gravity = 0.55;
+                this.jumpForce = -13;
+                this.gravity = 0.45;
                 this.grounded = false;
-                this.jumpsLeft = 2;
-                this.maxJumps = 2;
+                this.jumpsLeft = 3;
+                this.maxJumps = 3;
                 this.facing = 1; // 1=right, -1=left
                 this.animFrame = 0;
                 this.animTimer = 0;
@@ -855,9 +855,9 @@
             }
 
             while (lastPlatX < toX) {
-                const gap = 40 + Math.random() * 80;
-                const width = 80 + Math.random() * 150;
-                const yVariation = (Math.random() - 0.5) * 60;
+                const gap = 20 + Math.random() * 45;
+                const width = 120 + Math.random() * 180;
+                const yVariation = (Math.random() - 0.5) * 35;
                 let newY = lastPlatY + yVariation;
 
                 // Clamp platform Y
@@ -888,8 +888,8 @@
                     treats.push(new Treat(gapTx, gapTy, 'bone'));
                 }
 
-                // Add obstacles on platform
-                if (Math.random() < 0.3 && width > 100) {
+                // Add obstacles on platform (rare)
+                if (Math.random() < 0.15 && width > 140) {
                     const ox = plat.x + 30 + Math.random() * (plat.width - 60);
                     const obstType = Math.random() < 0.6 ? 'cactus' : 'spikes';
                     const obstHeight = obstType === 'cactus' ? 35 : 24;
@@ -1033,7 +1033,7 @@
             generatedUpTo = 0;
 
             // Starting ground platform
-            platforms.push(new Platform(0, GAME_HEIGHT - 60, 300, 'grass'));
+            platforms.push(new Platform(0, GAME_HEIGHT - 60, 500, 'grass'));
 
             dog = new Dog(50, GAME_HEIGHT - 100);
 
